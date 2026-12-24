@@ -1,9 +1,11 @@
 import { UniqueConstraintError, ValidationError } from "sequelize";
 import { PersistenceConflictError, PersistenceValidationError } from "./errors.js";
 
-export function createReservation(Reservation, input) {
+export async function createReservation(Reservation, input) {
   try {
-    return Reservation.create(input);
+    const reservation = await Reservation.create(input);
+    // Obiect simplu, independent de instanta Sequelize.
+    return { ...reservation.get({ plain: true }) };
   } catch (error) {
     if (error instanceof UniqueConstraintError) throw new PersistenceConflictError();
     if (error instanceof ValidationError) throw new PersistenceValidationError();
