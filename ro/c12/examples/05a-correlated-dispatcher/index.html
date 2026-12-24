@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cărei cereri îi aparține răspunsul?</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/client.mjs"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span>12 / 05a · Corelarea cererilor</span
+        ><span id="status" role="status">Conectare…</span>
+      </header>
+      <h1>Cărei cereri îi aparține răspunsul?</h1>
+      <p>
+        Trimite trei adunări prin același WebSocket. Anticipează ce răspuns sosește
+        primul și ce valoare apare prima în Promise.all.
+      </p>
+      <form>
+        <label
+          >Primul număr<input
+            id="a"
+            type="number"
+            min="-9999"
+            max="9999"
+            required
+            value="10"
+        /></label>
+        <span>+</span>
+        <label
+          >Al doilea număr<input
+            id="b"
+            type="number"
+            min="-9999"
+            max="9999"
+            required
+            value="20"
+        /></label>
+        <label
+          >Durată (s)<input
+            id="seconds"
+            type="number"
+            min="0"
+            max="10"
+            step="0.1"
+            required
+            value="2"
+        /></label>
+        <button disabled>Trimite suma</button>
+        <button type="button" disabled id="batch">Trimite trei cereri simultan</button>
+      </form>
+      <p class="hint">
+        Setul de trei cereri folosește 10 + 20 (5 s), 30 + 40 (1 s), 50 + 60 (3 s).
+      </p>
+      <div class="columns">
+        <section>
+          <h2>Cereri în așteptare <output id="count">0</output></h2>
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Calcul</th>
+                <th>Durată</th>
+              </tr>
+            </thead>
+            <tbody id="pending"></tbody>
+          </table>
+          <p id="empty">Nicio cerere în așteptare</p>
+        </section>
+        <section>
+          <h2>Rezultate în ordinea trimiterii</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Calcul</th>
+                <th>Rezultat</th>
+                <th>Sosire</th>
+              </tr>
+            </thead>
+            <tbody id="results"></tbody>
+          </table>
+          <p class="all">Promise.all → <output id="all">—</output></p>
+        </section>
+      </div>
+      <section>
+        <h2>Jurnal WebSocket</h2>
+        <ol id="log"></ol>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,156 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f4f6fa;
+  color: #14283f;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+main {
+  width: min(1100px, 94%);
+  margin: 4vh auto;
+}
+header,
+small,
+dt {
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: #495d78;
+}
+header {
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: #264eb5;
+}
+h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.04em;
+  margin: 0.2em 0 0;
+}
+h2 {
+  font-size: 1.13rem;
+  margin: 0;
+}
+p {
+  margin: 0.3em 0 1.4em;
+  color: #495d78;
+}
+.controls,
+article,
+ol {
+  background: white;
+  border: 1px solid #d5deea;
+  border-radius: 12px;
+  padding: 1.1rem;
+}
+.controls {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.controls div {
+  margin-right: auto;
+}
+strong {
+  display: block;
+  font-size: 1.15rem;
+}
+button,
+select {
+  font: inherit;
+  font-weight: 600;
+  background: white;
+  color: inherit;
+  border: 1px solid #bbc9db;
+  border-radius: 7px;
+  padding: 0.6rem;
+  cursor: pointer;
+}
+#change {
+  background: #244fc1;
+  color: white;
+  border-color: #244fc1;
+}
+button:hover,
+select:hover {
+  filter: brightness(0.93);
+}
+button:disabled {
+  opacity: 0.55;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 0.8rem;
+  margin: 1.25rem 0 0.65rem;
+}
+article {
+  border-top: 4px solid var(--accent);
+}
+article:nth-child(1) {
+  --accent: #bb6200;
+}
+article:nth-child(2) {
+  --accent: #7344b2;
+}
+article:nth-child(3) {
+  --accent: #007466;
+}
+article:nth-child(4) {
+  --accent: #2456bf;
+}
+.mode,
+.hint,
+label {
+  font-size: 0.9rem;
+}
+.state {
+  color: var(--accent);
+}
+article.waiting {
+  background: #fff6e2;
+}
+dl {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #e0e6ef;
+  margin-bottom: 0;
+  padding-top: 0.7rem;
+}
+dd {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+ol {
+  list-style: none;
+  padding: 0.6rem 1rem;
+  max-height: 14rem;
+  overflow: auto;
+  font: 0.88rem/1.6 monospace;
+}
+li {
+  display: grid;
+  grid-template-columns: 8rem 9rem 1fr;
+  border-bottom: 1px solid #edf1f6;
+  padding: 0.25rem 0;
+}
+time {
+  color: #506783;
+}
+@media (max-width: 600px) {
+  li {
+    display: block;
+  }
+  li > * {
+    margin-right: 0.5rem;
+  }
+  .controls > * {
+    width: 100%;
+  }
+}

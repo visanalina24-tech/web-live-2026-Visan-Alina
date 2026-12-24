@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ro">
+  <meta charset="utf-8" />
+  <title>Exportul raportului</title>
+  <h1>Exportul raportului</h1>
+  <ol aria-live="polite"></ol>
+  <script type="module">
+    // Asociază fiecare eveniment cu funcția sa și oprește reconectarea la final.
+    const source = new EventSource("/events");
+    function show(event) {
+      const item = document.createElement("li");
+      item.textContent = `${event.type} · ${event.data}%`;
+      document.querySelector("ol").append(item);
+    }
+    source.addEventListener("progress", show);
+    source.addEventListener("completed", (event) => {
+      show(event);
+      source.close();
+    });
+  </script>
+</html>

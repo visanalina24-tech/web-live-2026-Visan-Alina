@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Când putem trimite 202?</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="inspect.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>12 / 03 · Acceptare prin HTTP</header>
+      <h1>Când putem trimite 202?</h1>
+      <p>
+        Trimite o cerere de export și urmărește ce se întâmplă cu cererea HTTP până când
+        coada simulată o acceptă sau o respinge.
+      </p>
+      <div class="columns">
+        <form>
+          <h2>POST /exports</h2>
+          <fieldset>
+            <label
+              >Format de export
+              <select id="format">
+                <option value="csv">CSV</option>
+                <option value="json">JSON</option>
+              </select></label
+            >
+            <label
+              ><input id="fail" type="checkbox" /> Simulează o eroare a cozii</label
+            >
+            <button>Trimite cererea</button>
+          </fieldset>
+        </form>
+        <section>
+          <h2>Răspuns HTTP</h2>
+          <div class="summary">
+            <strong role="status">Pregătit</strong><output>0 ms</output>
+          </div>
+          <h3>Antete de răspuns</h3>
+          <pre id="headers">—</pre>
+          <h3>Corpul răspunsului JSON</h3>
+          <pre id="body">—</pre>
+          <a hidden target="_blank" rel="noopener">Verifică starea jobului ↗</a>
+        </section>
+      </div>
+      <section>
+        <h2>Cronologia cererilor</h2>
+        <ol></ol>
+      </section>
+      <p>
+        Coada păstrează în memorie joburile acceptate până la repornirea serverului.
+        Aici nu rulează niciun worker. Exemplul 04 arată execuția.
+      </p>
+    </main>
+  </body>
+</html>

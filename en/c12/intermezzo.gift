@@ -1,0 +1,60 @@
+$CATEGORY: Web Technologies/Unit 12/Intermezzo 1
+
+::u12-i1-polling::What trade-off does a shorter polling interval normally make? {
+=Lower observation delay at the cost of more requests #Correct. Frequency and latency trade off.
+~Exactly-once event delivery #Incorrect. Polling interval does not create that guarantee.
+~Bidirectional push without a connection #Incorrect. Polling remains repeated request/response.
+~Guaranteed zero network traffic #Incorrect. More frequent polls increase requests.
+}
+
+::u12-i1-sse::A browser receives three named progress events in a single HTTP response with content type text/event-stream. Which mechanism is this? {
+~Short polling #Each poll would start a new request.
+~Long polling #A long poll ends its response before the browser asks again.
+~WebSocket #WebSocket messages travel as frames after connection setup.
+=Server-sent events #EventSource reads multiple events from one HTTP response.
+}
+
+::u12-i1-registry::An old socket's close handler should delete a registry entry even after a replacement socket was stored. {FALSE #Incorrect. Cleanup must confirm the closing socket is still current. #Correct. Cleanup must confirm the closing socket is still current.}
+
+::u12-i1-widgets::A React app owns one EventSource above ten widgets. Each widget selects its own numeric value from Redux. Only value 7 changes, then widget 7 unmounts. What should happen? {
+~All ten widgets render again and the stream closes. #The other selected values are unchanged and the stream owner is still mounted.
+=Only widget 7 renders again for the change. The stream stays open after it unmounts. #The widget owns its store subscription. The app owns the connection.
+~Widget 7 opens another stream to receive its new value. #The app already receives changes for all widgets.
+~All widgets must unsubscribe before 7 can unmount. #Each widget can release its own subscription independently.
+}
+
+$CATEGORY: Web Technologies/Unit 12/Intermezzo 2
+
+::u12-i2-accepted::What does HTTP 202 mean? {
+~The queue rejected the job. #Incorrect. Acceptance should follow successful enqueue.
+=The server accepted responsibility for later processing, not that work completed. #Correct. Completion needs later evidence.
+~The job completed successfully. #Incorrect. That would be a false claim.
+~The WebSocket is permanently connected. #Incorrect. HTTP status does not guarantee channel lifetime.
+}
+
+::u12-i2-enqueue-order::When should the server return 202 for a queued command? {
+=After `queue.add` succeeds #Correct. Otherwise responsibility was not accepted.
+~Only after the worker completes #Incorrect. That collapses acceptance into completion.
+~Before validating the request #Incorrect. Invalid work should not be enqueued.
+~Before attempting enqueue #Incorrect. Queue availability is unknown.
+}
+
+::u12-i2-terminal::A completed job should accept a later lower progress event and become active again. {FALSE #Incorrect. Terminal projections do not regress. #Correct. Terminal projections do not regress.}
+
+$CATEGORY: Web Technologies/Unit 12/Intermezzo 3
+
+::u12-i3-pending-order::A test transport can invoke its reply callback inside send. Why register the pending request before calling send? {
+~It forces all responses to arrive in order. #Registration only makes the caller available for lookup.
+~It gives browser WebSockets synchronous delivery. #Browser WebSocket message events remain asynchronous.
+=The callback could look up the ID before send returns. #Without the entry, a valid synchronous reply could be discarded.
+~It cancels the remote job if send fails. #Local registration cannot issue a remote cancellation.
+}
+
+::u12-i3-reply-order::Two sum requests r1 and r2 are pending. The dispatcher expects sum.completed for success. It receives export.completed for r2, then sum.completed for r2. Which action is correct? {
+=Ignore the first message and resolve r2 on the second. #Both the pending ID and the expected message type must match.
+~Resolve r2 on the first message. #The ID matches but the reply describes another operation.
+~Resolve r1 because it was submitted first. #Arrival order cannot identify the caller.
+~Discard both messages. #The unexpected type leaves r2 available for its valid reply.
+}
+
+::u12-i3-timeout::A client timeout always cancels remote queued work. {FALSE #Incorrect. It stops local waiting unless an explicit cancellation protocol exists. #Correct. It stops local waiting unless an explicit cancellation protocol exists.}

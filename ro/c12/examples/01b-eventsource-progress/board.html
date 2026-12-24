@@ -1,0 +1,90 @@
+<!doctype html>
+<!-- Urmărește cum un flux alimentează zece widgeturi. Compară numărul de afișări după o modificare de la distanță și după remontare. -->
+<html lang="ro">
+  <meta charset="utf-8" />
+  <title>Panou comun</title>
+  <h1>Panou comun</h1>
+  <p role="status"></p>
+  <button id="toggle">Ascunde / arată widgetul 7</button>
+  <ol></ol>
+  <template>
+    <li><output></output> <button>+1</button> <small></small></li>
+  </template>
+  <script type="module">
+    const status = document.querySelector('[role="status"]');
+    const latest = new Map();
+    const views = new Map();
+    function apply({ id, value }) {
+      if (latest.get(id) === value) {
+        return;
+      }
+      latest.set(id, value);
+      views.get(id)?.(value);
+    }
+
+    window.addEventListener("pageshow", () => {
+      const source = new EventSource("/board/events");
+      source.onerror = () => (status.textContent = "Reconectare…");
+      source.addEventListener("snapshot", (event) => {
+        JSON.parse(event.data).forEach((value, index) =>
+          apply({ id: index + 1, value }),
+        );
+        status.textContent = "Conectat";
+      });
+      source.addEventListener("changed", (event) => apply(JSON.parse(event.data)));
+      window.addEventListener("pagehide", () => source.close(), { once: true });
+    });
+
+    function mount(id) {
+      const row = document
+        .querySelector("template")
+        .content.firstElementChild.cloneNode(true);
+      row.value = id;
+      const list = document.querySelector("ol");
+      list.insertBefore(
+        row,
+        [...list.children].find((item) => item.value > id) ?? null,
+      );
+      let renders = 0;
+      function render(value) {
+        row.querySelector("output").textContent = value;
+        row.querySelector("small").textContent = `Afișări: ${++renders}`;
+      }
+      views.set(id, render);
+      if (latest.has(id)) {
+        render(latest.get(id));
+      }
+
+      // Chiar și pentru expeditor, doar fluxul modifică valoarea afișată.
+      row.querySelector("button").onclick = async () => {
+        const response = await fetch(`/board/${id}/increment`, {
+          method: "POST",
+        }).catch(() => null);
+        if (!response?.ok) {
+          status.textContent = "Actualizare neconfirmată";
+        }
+      };
+      return () => {
+        views.delete(id);
+        row.remove();
+      };
+    }
+
+    for (let id = 1; id <= 10; id++) {
+      const unmount = mount(id);
+      if (id === 7) {
+        configureToggle(unmount);
+      }
+    }
+
+    function configureToggle(unmount) {
+      document.querySelector("#toggle").onclick = () => {
+        if (views.has(7)) {
+          unmount();
+        } else {
+          unmount = mount(7);
+        }
+      };
+    }
+  </script>
+</html>

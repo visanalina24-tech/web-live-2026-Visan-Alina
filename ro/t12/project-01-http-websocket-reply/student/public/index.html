@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Comandă HTTP, rezultat WebSocket</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main>
+      <h1>Comandă HTTP, rezultat WebSocket</h1>
+      <p>Conectează-te, apoi trimite calcule. Acceptarea HTTP și mesajele ulterioare sunt afișate separat.</p>
+      <section aria-label="Client de browser">
+        <div class="actions">
+          <label>Utilizator didactic<select id="user">
+              <option value="alice-session">Alice</option>
+              <option value="malik-session">Malik</option>
+            </select>
+          </label>
+          <label>ID-ul conexiunii<input id="connection-id" type="text" value="browser">
+          </label>
+          <button type="button" id="connect" >Conectează</button>
+          <button type="button" id="disconnect" >Deconectează</button>
+        </div>
+        <output id="state" role="status">Deconectat</output>
+        <p>Deschide altă filă pentru a compara clienți independenți.</p>
+        <form id="calculate">
+          <label>Valori separate prin virgulă<input id="values" type="text" value="2, 3, 5">
+          </label>
+          <button id="submit" disabled>Trimite calculul</button>
+        </form>
+      </section>
+      <section>
+        <h2>Răspunsuri</h2>
+        <button type="button" id="clear" >Șterge răspunsurile</button>
+        <pre id="responses" aria-live="polite">
+        </pre>
+      </section>
+    </main>
+    <script type="module" src="./client.js">
+    </script>
+  </body>
+</html>

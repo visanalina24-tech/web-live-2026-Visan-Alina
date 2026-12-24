@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WebSocket messaging</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main>
+      <header>12 / 02 · Connection registry</header>
+      <h1>WebSocket messaging</h1>
+      <p>
+        Three simulated clients, three real sockets. Send a message to one inbox, then
+        reconnect that client and try again.
+      </p>
+      <form>
+        <label>From<select id="from"></select></label>
+        <label>To<select id="to"></select></label>
+        <label
+          >Message<input id="text" required maxlength="200" value="Hello, Alice!"
+        /></label>
+        <button disabled>Send</button>
+      </form>
+      <section></section>
+      <template>
+        <article>
+          <h2></h2>
+          <small></small>
+          <ul aria-live="polite"></ul>
+          <button class="connect">Reconnect</button>
+          <button class="close">Disconnect</button>
+        </article>
+      </template>
+      <h2>Connection and delivery log</h2>
+      <ol></ol>
+    </main>
+    <script type="module" src="/messages.js"></script>
+  </body>
+</html>

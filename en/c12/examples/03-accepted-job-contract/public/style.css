@@ -1,0 +1,146 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f4f6fa;
+  color: #172c47;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+main {
+  width: min(1040px, 94%);
+  margin: 4vh auto;
+}
+header,
+h3 {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #475c77;
+  font-weight: 700;
+}
+header,
+a {
+  color: #244fc1;
+}
+h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0.2em 0;
+  letter-spacing: -0.04em;
+}
+p {
+  color: #465d78;
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(270px, 1fr) minmax(0, 2fr);
+  gap: 1rem;
+  margin: 1.3rem 0 1rem;
+}
+form,
+section {
+  background: white;
+  border: 1px solid #d5deea;
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 1.3rem;
+}
+button,
+select {
+  display: block;
+  font: inherit;
+  width: 100%;
+  border: 1px solid #bbc9db;
+  border-radius: 7px;
+  padding: 0.7rem;
+  margin-top: 0.3rem;
+  background: white;
+  color: inherit;
+}
+input {
+  accent-color: #244fc1;
+}
+button {
+  color: white;
+  background: #244fc1;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+h2 {
+  font-size: 1.13rem;
+  margin: 0 0 1rem;
+}
+h3 {
+  margin: 1rem 0 0.4rem;
+}
+.summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+strong {
+  background: #edf1f8;
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
+}
+[data-state="pending"] {
+  color: #854904;
+  background: #fff3d4;
+}
+[data-state="success"] {
+  color: #006950;
+  background: #dcf7ed;
+}
+[data-state="error"] {
+  color: #a62339;
+  background: #ffedf1;
+}
+output {
+  font-variant-numeric: tabular-nums;
+}
+pre,
+ol {
+  font: 0.9rem/1.5 monospace;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+pre {
+  margin: 0 0 0.6rem;
+  padding: 0.7rem;
+  background: #f4f6fa;
+  border-radius: 6px;
+}
+ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 12rem;
+  overflow: auto;
+}
+li {
+  padding: 0.35rem;
+  border-top: 1px solid #e0e6ef;
+}
+@media (max-width: 720px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

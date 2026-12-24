@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Polling versus push</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="compare.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>12 / 01 &nbsp; • &nbsp; Realtime communication</header>
+      <h1>Polling versus push</h1>
+      <p>Change one job and watch when each client detects the new revision.</p>
+      <section class="controls">
+        <div>
+          <small>Server state</small><strong id="server" aria-live="polite">—</strong>
+        </div>
+        <label
+          >Polling interval
+          <select id="interval">
+            <option value="500">0.5 s</option>
+            <option value="1000">1 s</option>
+            <option value="3000" selected>3 s</option>
+            <option value="5000">5 s</option>
+          </select></label
+        >
+        <button id="change" disabled>Change server state</button>
+        <button id="reset">Reset measurements</button>
+      </section>
+      <div class="grid"></div>
+      <template>
+        <article>
+          <h2></h2>
+          <p class="mode"></p>
+          <strong class="state">—</strong>
+          <dl>
+            <div>
+              <dt class="unit"></dt>
+              <dd class="count">0</dd>
+            </div>
+            <div>
+              <dt>Detection delay</dt>
+              <dd class="delay">—</dd>
+            </div>
+          </dl>
+        </article>
+      </template>
+      <p class="hint">
+        Requests count when sent. Events and messages include the initial snapshot.
+        Delay is measured on this machine after a change.
+      </p>
+      <h2>Communication log</h2>
+      <ol></ol>
+    </main>
+  </body>
+</html>

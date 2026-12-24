@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Promise-uri prin WebSocket</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main>
+      <h1>Promise-uri prin WebSocket</h1>
+      <p>Conectează-te, trimite cereri simultane și compară ordinea rezultatelor. Încearcă o întârziere mai mare decât timeout-ul.</p>
+      <section aria-label="Client de browser">
+        <div class="actions">
+          <button type="button" id="connect" >Conectează</button>
+          <button type="button" id="disconnect" >Deconectează</button>
+          <button type="button" id="dispose" >Închide dispatcherul</button>
+        </div>
+        <output id="state" role="status">Deconectat</output>
+        <output id="pending" role="status">În așteptare: 0</output>
+        <form id="dispatch">
+          <label>Valoare<input id="value" type="number" value="4">
+          </label>
+          <label>Întârzierea răspunsului (ms)<input id="delay" type="number" value="100">
+          </label>
+          <label>Timeout (ms)<input id="timeout" type="number" value="1000">
+          </label>
+          <button>Trimite cererea</button>
+        </form>
+        <div class="actions">
+          <button type="button" id="pair" >Trimite o cerere lentă și una rapidă</button>
+          <button type="button" id="cancel" >Anulează ultima cerere</button>
+        </div>
+        <p>Anularea locală nu oprește lucrul la distanță.</p>
+      </section>
+      <section>
+        <h2>Răspunsuri</h2>
+        <button type="button" id="clear" >Șterge răspunsurile</button>
+        <pre id="responses" aria-live="polite">
+        </pre>
+      </section>
+    </main>
+    <script type="module" src="./client.js">
+    </script>
+  </body>
+</html>

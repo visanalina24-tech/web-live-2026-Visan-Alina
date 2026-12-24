@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Exporturi de rapoarte prin coadă</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main>
+      <h1>Exporturi de rapoarte prin coadă</h1>
+      <p>Trimite un export și urmărește starea. Schimbă utilizatorul pentru a verifica dacă poate citi jobul altcuiva.</p>
+      <section aria-label="Client de browser">
+        <label>Utilizator didactic<select id="user">
+            <option value="alice-session">Alice</option>
+            <option value="malik-session">Malik</option>
+          </select>
+        </label>
+        <form id="enqueue">
+          <label>ID-ul raportului<input id="report-id" type="text" value="attendance">
+          </label>
+          <button>Adaugă export în coadă</button>
+        </form>
+        <div class="actions">
+          <label>ID-ul jobului<input id="job-id" type="text" value="">
+          </label>
+          <button type="button" id="refresh" >Actualizează starea</button>
+          <button type="button" id="stop" >Oprește verificarea</button>
+        </div>
+      </section>
+      <section>
+        <h2>Răspunsuri</h2>
+        <button type="button" id="clear" >Șterge răspunsurile</button>
+        <pre id="responses" aria-live="polite">
+        </pre>
+      </section>
+    </main>
+    <script type="module" src="./client.js">
+    </script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ro">
+  <meta charset="utf-8" />
+  <title>Progresul jobului</title>
+  <button>Pornește exportul</button>
+  <progress max="100" value="0"></progress>
+  <ol aria-live="polite"></ol>
+  <script type="module">
+    const button = document.querySelector("button");
+    const bar = document.querySelector("progress");
+    function log(text) {
+      const row = document.createElement("li");
+      row.textContent = text;
+      document.querySelector("ol").append(row);
+    }
+    button.onclick = async () => {
+      button.disabled = true;
+      bar.value = 0;
+      try {
+        const response = await fetch("/jobs", { method: "POST" });
+        if (response.status !== 202) {
+          throw new Error();
+        }
+        const job = await response.json();
+        log(`HTTP 202 · #${job.id} · ${job.status}`);
+        const stream = new EventSource(response.headers.get("Location") + "/events");
+        stream.onmessage = (event) => {
+          const view = JSON.parse(event.data);
+          bar.value = view.progress;
+          log(`SSE · #${view.id} · ${view.status} · ${view.progress}%`);
+          if (["completed", "failed"].includes(view.status)) {
+            stream.close();
+            button.disabled = false;
+          }
+        };
+        stream.onerror = () => {
+          stream.close();
+          log("Flux întrerupt. Verifică starea jobului.");
+          button.disabled = false;
+        };
+      } catch {
+        log("Acceptare neconfirmată");
+        button.disabled = false;
+      }
+    };
+  </script>
+</html>

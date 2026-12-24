@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mesaje prin WebSocket</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main>
+      <header>12 / 02 · Registrul de conexiuni</header>
+      <h1>Mesaje prin WebSocket</h1>
+      <p>
+        Trei clienți simulați, trei conexiuni reale. Trimite un mesaj unui client,
+        reconectează-l și repetă trimiterea.
+      </p>
+      <form>
+        <label>Expeditor<select id="from"></select></label>
+        <label>Destinatar<select id="to"></select></label>
+        <label
+          >Mesaj<input id="text" required maxlength="200" value="Salut, Alice!"
+        /></label>
+        <button disabled>Trimite</button>
+      </form>
+      <section></section>
+      <template>
+        <article>
+          <h2></h2>
+          <small></small>
+          <ul aria-live="polite"></ul>
+          <button class="connect">Reconectează</button>
+          <button class="close">Deconectează</button>
+        </article>
+      </template>
+      <h2>Jurnal de conexiuni și livrări</h2>
+      <ol></ol>
+    </main>
+    <script type="module" src="/messages.js"></script>
+  </body>
+</html>

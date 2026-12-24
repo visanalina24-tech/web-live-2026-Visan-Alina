@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <title>Report export</title>
+  <h1>Report export</h1>
+  <ol aria-live="polite"></ol>
+  <script type="module">
+    // Match each named event to its listener and stop reconnection after completion.
+    const source = new EventSource("/events");
+    function show(event) {
+      const item = document.createElement("li");
+      item.textContent = `${event.type} · ${event.data}%`;
+      document.querySelector("ol").append(item);
+    }
+    source.addEventListener("progress", show);
+    source.addEventListener("completed", (event) => {
+      show(event);
+      source.close();
+    });
+  </script>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>When can we send 202?</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="inspect.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>12 / 03 · HTTP acceptance</header>
+      <h1>When can we send 202?</h1>
+      <p>
+        Submit an export and watch the HTTP request while the simulated queue decides
+        whether to accept it.
+      </p>
+      <div class="columns">
+        <form>
+          <h2>POST /exports</h2>
+          <fieldset>
+            <label
+              >Export format
+              <select id="format">
+                <option value="csv">CSV</option>
+                <option value="json">JSON</option>
+              </select></label
+            >
+            <label><input id="fail" type="checkbox" /> Simulate queue failure</label>
+            <button>Submit export</button>
+          </fieldset>
+        </form>
+        <section>
+          <h2>HTTP response</h2>
+          <div class="summary">
+            <strong role="status">Ready</strong><output>0 ms</output>
+          </div>
+          <h3>Response headers</h3>
+          <pre id="headers">—</pre>
+          <h3>JSON body</h3>
+          <pre id="body">—</pre>
+          <a hidden target="_blank" rel="noopener">Inspect queued job ↗</a>
+        </section>
+      </div>
+      <section>
+        <h2>Request timeline</h2>
+        <ol></ol>
+      </section>
+      <p>
+        This queue stores accepted jobs in memory until the server restarts. No worker
+        runs here. Example 04 demonstrates execution.
+      </p>
+    </main>
+  </body>
+</html>

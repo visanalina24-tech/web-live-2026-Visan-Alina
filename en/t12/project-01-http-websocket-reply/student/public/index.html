@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>HTTP command, WebSocket result</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main>
+      <h1>HTTP command, WebSocket result</h1>
+      <p>Connect first, then submit calculations. HTTP acceptance and later messages appear separately.</p>
+      <section aria-label="Browser client">
+        <div class="actions">
+          <label>Teaching user<select id="user">
+              <option value="alice-session">Alice</option>
+              <option value="malik-session">Malik</option>
+            </select>
+          </label>
+          <label>Connection ID<input id="connection-id" type="text" value="browser">
+          </label>
+          <button type="button" id="connect" >Connect</button>
+          <button type="button" id="disconnect" >Disconnect</button>
+        </div>
+        <output id="state" role="status">Disconnected</output>
+        <p>Open another tab to compare independent clients.</p>
+        <form id="calculate">
+          <label>Values, separated by commas<input id="values" type="text" value="2, 3, 5">
+          </label>
+          <button id="submit" disabled>Submit calculation</button>
+        </form>
+      </section>
+      <section>
+        <h2>Responses</h2>
+        <button type="button" id="clear" >Clear responses</button>
+        <pre id="responses" aria-live="polite">
+        </pre>
+      </section>
+    </main>
+    <script type="module" src="./client.js">
+    </script>
+  </body>
+</html>

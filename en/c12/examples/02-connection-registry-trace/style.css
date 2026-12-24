@@ -1,0 +1,154 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #f4f6fa;
+  color: #172c47;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+  margin: 0;
+}
+main {
+  width: min(1100px, 94%);
+  margin: 4vh auto;
+}
+header {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #264eb5;
+}
+h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0.2em 0;
+  letter-spacing: -0.04em;
+}
+p {
+  color: #465d78;
+  margin: 0 0 1.4rem;
+}
+form,
+article,
+ol {
+  background: white;
+  border: 1px solid #d5deea;
+  border-radius: 12px;
+  padding: 1rem;
+}
+form {
+  display: flex;
+  align-items: end;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+label {
+  font-size: 0.85rem;
+  font-weight: 650;
+  flex: 1;
+}
+label:last-of-type {
+  flex: 2;
+  min-width: min(100%, 220px);
+}
+button,
+select,
+input {
+  font: inherit;
+  background: white;
+  border: 1px solid #b5c3d6;
+  border-radius: 7px;
+  color: inherit;
+  padding: 0.6rem;
+}
+select,
+input {
+  display: block;
+  font: 1rem system-ui;
+  width: 100%;
+  margin-top: 0.35rem;
+}
+button {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+button:hover {
+  background: #edf3ff;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+form button {
+  background: #244fc1;
+  color: white;
+  padding-inline: 1.6rem;
+}
+form button:hover {
+  background: #183f9f;
+}
+section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: 1rem;
+  margin: 1.2rem 0;
+}
+article {
+  border-top: 4px solid #9faec1;
+}
+article.live {
+  border-color: #168169 #d5deea #d5deea;
+}
+h2 {
+  font-size: 1.12rem;
+  margin: 0;
+}
+article h2 {
+  font-family: monospace;
+}
+small {
+  display: block;
+  color: #546781;
+  margin: 0.3rem 0;
+}
+.live small {
+  color: #006950;
+}
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+  overflow: auto;
+}
+ul {
+  height: 10rem;
+  background: #f6f8fc;
+  border-radius: 8px;
+  padding: 0.65rem;
+}
+ul:empty::before {
+  content: "No messages yet";
+  color: #576b85;
+}
+ul li {
+  background: #e1ebff;
+  border-radius: 8px;
+  padding: 0.5rem 0.7rem;
+  overflow-wrap: anywhere;
+  margin-bottom: 0.5rem;
+}
+b {
+  display: block;
+  color: #234991;
+  font-size: 0.8rem;
+}
+ol {
+  max-height: 12rem;
+  padding: 0.5rem 1rem;
+  font: 0.9rem/1.7 monospace;
+}
+ol li {
+  border-bottom: 1px solid #edf1f6;
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Queued report exports</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main>
+      <h1>Queued report exports</h1>
+      <p>Submit an export and follow its status. Switch user to check that another user cannot read the job.</p>
+      <section aria-label="Browser client">
+        <label>Teaching user<select id="user">
+            <option value="alice-session">Alice</option>
+            <option value="malik-session">Malik</option>
+          </select>
+        </label>
+        <form id="enqueue">
+          <label>Report ID<input id="report-id" type="text" value="attendance">
+          </label>
+          <button>Enqueue export</button>
+        </form>
+        <div class="actions">
+          <label>Job ID<input id="job-id" type="text" value="">
+          </label>
+          <button type="button" id="refresh" >Refresh status</button>
+          <button type="button" id="stop" >Stop checking</button>
+        </div>
+      </section>
+      <section>
+        <h2>Responses</h2>
+        <button type="button" id="clear" >Clear responses</button>
+        <pre id="responses" aria-live="polite">
+        </pre>
+      </section>
+    </main>
+    <script type="module" src="./client.js">
+    </script>
+  </body>
+</html>

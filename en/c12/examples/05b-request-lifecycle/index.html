@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Which event wins?</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/client.mjs"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span>12 / 05b · Request lifecycle</span><span id="status">WebSocket · …</span>
+      </header>
+      <h1>Which event wins?</h1>
+      <p>
+        Send a request. Watch the client stop waiting at 3 seconds, then see what
+        happens when the server replies at 5 seconds.
+      </p>
+      <form>
+        <label
+          >Server delay (s)<input
+            id="delay"
+            type="number"
+            min="0"
+            max="30"
+            step="0.1"
+            value="5"
+            required
+        /></label>
+        <label
+          >Client timeout (s)<input
+            id="timeout"
+            type="number"
+            min="0.1"
+            max="30"
+            step="0.1"
+            value="3"
+            required
+        /></label>
+        <label
+          >Server outcome<select id="response">
+            <option value="completed">Success</option>
+            <option value="failed">Failure</option>
+          </select></label
+        >
+        <button id="send" disabled>Send request</button>
+      </form>
+      <div class="actions">
+        <button id="cancel" disabled>Cancel request</button>
+        <button id="disconnect" disabled>Disconnect</button>
+        <button id="dispose" disabled>Dispose dispatcher</button>
+        <button id="reset">Reset</button>
+      </div>
+      <div class="columns">
+        <section>
+          <h2>Request resources</h2>
+          <output id="outcome" role="status">—</output>
+          <dl>
+            <div>
+              <dt>Pending requests</dt>
+              <dd id="pending">0</dd>
+            </div>
+            <div>
+              <dt>Timeout timers</dt>
+              <dd id="timers">0</dd>
+            </div>
+            <div>
+              <dt>Abort listeners</dt>
+              <dd id="listeners">0</dd>
+            </div>
+          </dl>
+        </section>
+        <section>
+          <h2>Event timeline</h2>
+          <ol></ol>
+        </section>
+      </div>
+      <p>
+        Cancel affects the current request. Dispose removes the dispatcher’s
+        subscriptions. Disconnect closes the socket. Reset opens a fresh connection.
+      </p>
+    </main>
+  </body>
+</html>

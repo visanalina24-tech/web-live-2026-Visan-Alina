@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Promises over WebSocket</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main>
+      <h1>Promises over WebSocket</h1>
+      <p>Connect, send concurrent requests, and compare completion order. Try a delay longer than the timeout.</p>
+      <section aria-label="Browser client">
+        <div class="actions">
+          <button type="button" id="connect" >Connect</button>
+          <button type="button" id="disconnect" >Disconnect</button>
+          <button type="button" id="dispose" >Dispose dispatcher</button>
+        </div>
+        <output id="state" role="status">Disconnected</output>
+        <output id="pending" role="status">Pending: 0</output>
+        <form id="dispatch">
+          <label>Value<input id="value" type="number" value="4">
+          </label>
+          <label>Reply delay (ms)<input id="delay" type="number" value="100">
+          </label>
+          <label>Timeout (ms)<input id="timeout" type="number" value="1000">
+          </label>
+          <button>Dispatch</button>
+        </form>
+        <div class="actions">
+          <button type="button" id="pair" >Send a slow and a fast request</button>
+          <button type="button" id="cancel" >Cancel latest request</button>
+        </div>
+        <p>Local cancellation does not cancel remote work.</p>
+      </section>
+      <section>
+        <h2>Responses</h2>
+        <button type="button" id="clear" >Clear responses</button>
+        <pre id="responses" aria-live="polite">
+        </pre>
+      </section>
+    </main>
+    <script type="module" src="./client.js">
+    </script>
+  </body>
+</html>

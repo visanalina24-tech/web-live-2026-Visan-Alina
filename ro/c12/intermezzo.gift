@@ -1,0 +1,60 @@
+$CATEGORY: Tehnologii Web/Unitatea 12/Intermezzo 1
+
+::u12-i1-polling::Ce compromis produce în mod normal un interval de polling mai scurt? {
+=O întârziere de observare mai mică, în schimbul mai multor cereri #Corect. Frecvența și latența se află în compromis.
+~Livrarea evenimentelor exact o dată #Incorect. Intervalul nu creează această garanție.
+~Push bidirecțional fără conexiune #Incorect. Polling-ul rămâne cerere/răspuns repetat.
+~Trafic de rețea garantat zero #Incorect. Polling-ul mai frecvent crește numărul cererilor.
+}
+
+::u12-i1-sse::Browserul primește trei evenimente de progres cu nume într-un singur răspuns HTTP de tip text/event-stream. Ce mecanism folosește? {
+~Short polling #Fiecare verificare ar porni o cerere nouă.
+~Long polling #La long polling, răspunsul se încheie înainte ca browserul să întrebe din nou.
+~WebSocket #După conectare, mesajele WebSocket circulă sub formă de cadre.
+=Server-sent events #EventSource citește mai multe evenimente dintr-un singur răspuns HTTP.
+}
+
+::u12-i1-registry::Handler-ul de închidere al unui socket vechi trebuie să șteargă intrarea din registru chiar dacă a fost stocat un socket înlocuitor. {FALSE #Incorect. Curățarea trebuie să confirme că socket-ul care se închide este încă cel curent. #Corect. Curățarea trebuie să confirme că socket-ul care se închide este încă cel curent.}
+
+::u12-i1-widgets::O aplicație React gestionează un singur EventSource deasupra a zece widgeturi. Fiecare selectează propria valoare numerică din Redux. Se modifică doar valoarea 7, apoi widgetul 7 este demontat. Ce se întâmplă? {
+~Toate widgeturile se randează din nou și fluxul se închide. #Celelalte valori selectate rămân identice, iar componenta care gestionează fluxul rămâne montată.
+=Doar widgetul 7 se randează din nou la modificare. Fluxul rămâne deschis după demontare. #Widgetul gestionează abonamentul la store. Aplicația gestionează conexiunea.
+~Widgetul 7 deschide un flux nou pentru a primi valoarea. #Aplicația primește deja modificările tuturor widgeturilor.
+~Toate widgeturile trebuie să se dezaboneze înainte de demontarea widgetului 7. #Fiecare widget își poate închide independent abonamentul.
+}
+
+$CATEGORY: Tehnologii Web/Unitatea 12/Intermezzo 2
+
+::u12-i2-accepted::Ce înseamnă HTTP 202? {
+~Coada a respins jobul. #Incorect. Acceptarea trebuie să urmeze unei adăugări reușite.
+=Serverul a acceptat responsabilitatea procesării ulterioare, nu că lucrul s-a încheiat. #Corect. Finalizarea necesită dovezi ulterioare.
+~Jobul s-a încheiat cu succes. #Incorect. Aceasta ar fi o afirmație falsă.
+~WebSocket-ul este conectat permanent. #Incorect. Starea HTTP nu garantează durata canalului.
+}
+
+::u12-i2-enqueue-order::Când trebuie serverul să returneze 202 pentru o comandă pusă în coadă? {
+=După ce `queue.add` reușește #Corect. Altfel responsabilitatea nu a fost acceptată.
+~Numai după finalizarea worker-ului #Incorect. Aceasta confundă acceptarea cu finalizarea.
+~Înaintea validării cererii #Incorect. Lucrul invalid nu trebuie adăugat în coadă.
+~Înaintea încercării de adăugare #Incorect. Disponibilitatea cozii nu este cunoscută.
+}
+
+::u12-i2-terminal::Un job finalizat trebuie să accepte ulterior un eveniment cu progres inferior și să redevină activ. {FALSE #Incorect. Proiecțiile terminale nu regresează. #Corect. Proiecțiile terminale nu regresează.}
+
+$CATEGORY: Tehnologii Web/Unitatea 12/Intermezzo 3
+
+::u12-i3-pending-order::Un transport de test poate apela funcția de răspuns chiar în interiorul lui send. De ce înregistrezi cererea înainte de apelul send? {
+~Pentru a obliga răspunsurile să sosească în ordine. #Înregistrarea permite identificarea apelantului.
+~Pentru a face sincronă livrarea prin WebSocket în browser. #Evenimentele WebSocket din browser rămân asincrone.
+=Funcția poate căuta ID-ul înainte ca send să se încheie. #Dacă lipsește intrarea, un răspuns sincron valid se poate pierde.
+~Pentru a anula jobul pe server dacă trimiterea eșuează. #Înregistrarea locală nu trimite o comandă de anulare la distanță.
+}
+
+::u12-i3-reply-order::Cererile de adunare r1 și r2 sunt în așteptare. Dispatcher-ul așteaptă sum.completed pentru succes. Primește export.completed pentru r2, apoi sum.completed pentru r2. Cum procedează? {
+=Ignoră primul mesaj și rezolvă r2 la al doilea. #Trebuie să corespundă atât ID-ul cererii, cât și tipul de mesaj așteptat.
+~Rezolvă r2 la primul mesaj. #ID-ul corespunde, dar răspunsul descrie altă operație.
+~Rezolvă r1 deoarece a fost trimisă prima. #Ordinea sosirii nu identifică apelantul.
+~Ignoră ambele mesaje. #Tipul neașteptat lasă r2 în așteptarea unui răspuns valid.
+}
+
+::u12-i3-timeout::Un timeout al clientului anulează întotdeauna lucrul aflat la distanță în coadă. {FALSE #Incorect. Oprește așteptarea locală dacă nu există un protocol explicit de anulare. #Corect. Oprește așteptarea locală dacă nu există un protocol explicit de anulare.}

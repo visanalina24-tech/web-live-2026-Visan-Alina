@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ce eveniment încheie cererea?</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/client.mjs"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span>12 / 05b · Ciclul de viață al unei cereri</span
+        ><span id="status">WebSocket · …</span>
+      </header>
+      <h1>Ce eveniment încheie cererea?</h1>
+      <p>
+        Trimite o cerere. Urmărește cum clientul încetează să aștepte după 3 secunde și
+        ce se întâmplă când serverul răspunde după 5 secunde.
+      </p>
+      <form>
+        <label
+          >Durată pe server (s)<input
+            id="delay"
+            type="number"
+            min="0"
+            max="30"
+            step="0.1"
+            value="5"
+            required
+        /></label>
+        <label
+          >Timeout client (s)<input
+            id="timeout"
+            type="number"
+            min="0.1"
+            max="30"
+            step="0.1"
+            value="3"
+            required
+        /></label>
+        <label
+          >Rezultat pe server<select id="response">
+            <option value="completed">Succes</option>
+            <option value="failed">Eșec</option>
+          </select></label
+        >
+        <button id="send" disabled>Trimite cererea</button>
+      </form>
+      <div class="actions">
+        <button id="cancel" disabled>Anulează cererea</button>
+        <button id="disconnect" disabled>Deconectează</button>
+        <button id="dispose" disabled>Oprește dispatcher-ul</button>
+        <button id="reset">Resetează</button>
+      </div>
+      <div class="columns">
+        <section>
+          <h2>Resursele cererii</h2>
+          <output id="outcome" role="status">—</output>
+          <dl>
+            <div>
+              <dt>Cereri în așteptare</dt>
+              <dd id="pending">0</dd>
+            </div>
+            <div>
+              <dt>Temporizatoare</dt>
+              <dd id="timers">0</dd>
+            </div>
+            <div>
+              <dt>Ascultători de anulare</dt>
+              <dd id="listeners">0</dd>
+            </div>
+          </dl>
+        </section>
+        <section>
+          <h2>Cronologia evenimentelor</h2>
+          <ol></ol>
+        </section>
+      </div>
+      <p>
+        Anularea afectează cererea curentă. Oprirea dispatcher-ului elimină abonamentele
+        sale. Deconectarea închide socketul. Resetarea deschide o conexiune nouă.
+      </p>
+    </main>
+  </body>
+</html>
